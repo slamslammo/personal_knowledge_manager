@@ -100,6 +100,11 @@ def _run_entry(week: str) -> dict:
     week_meta = _load(WORK_DIR / paths.FILES["week"])
     receipt = _load(WORK_DIR / paths.FILES["feishu_notify_receipt"])
     feishu = _load(WORK_DIR / paths.FILES["feishu"])
+    # feishu.json 是早期「飞书 docx 同步」留下的结果文件，且被 CLEAN_PRESERVE 保留、
+    # clean 不清。周报改为年度表索引 + bot 通知后已不再写它，文件可能停留在别的周
+    # （甚至是 test=true 的旧测试收据）。只有明确属于本次归档周、且非测试的收据才能
+    # 写进 MANIFEST；否则一律留 None，避免把上一期的 document_id 当成本期交付结果。
+    feishu_current = feishu.get("week") == week and not feishu.get("test")
     return {
         "week": week,
         "recorded_at": _now(),
@@ -109,8 +114,8 @@ def _run_entry(week: str) -> dict:
         "platform": coord.get("platform"),
         "deployment_mode": deployment.get("mode"),
         "git_sha": coord.get("published_commit"),
-        "feishu_action": feishu.get("action"),
-        "feishu_document_id": feishu.get("document_id"),
+        "feishu_action": feishu.get("action") if feishu_current else None,
+        "feishu_document_id": feishu.get("document_id") if feishu_current else None,
         "notify_message_id": receipt.get("message_id"),
         # token 消耗的可比对来源：会话记录。留空由后续对比时补，不让脚本杜撰。
         "session_id": None,
