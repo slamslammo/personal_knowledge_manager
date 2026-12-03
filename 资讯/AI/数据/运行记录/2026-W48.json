@@ -2,14 +2,8 @@
   "schema": 1,
   "task": "ai-weekly",
   "week": "2026-W48",
-  "phase": "verifying",
-  "lock": {
-    "purpose": "verify",
-    "run_id": "workbuddy-20261203-171903-yvte",
-    "platform": "workbuddy",
-    "acquired_at": "2026-12-03T17:19:03+08:00",
-    "lease_until": "2026-12-03T17:39:03+08:00"
-  },
+  "phase": "done",
+  "lock": null,
   "attempts": 1,
   "produced": {
     "run_id": "workbuddy-20261203-113109-tmkd",
@@ -26,7 +20,14 @@
       "codes": []
     }
   },
-  "verified": null,
+  "verified": {
+    "run_id": "workbuddy-20261203-171903-yvte",
+    "platform": "workbuddy",
+    "at": "2026-12-03T17:19:58+08:00",
+    "result": "pass",
+    "codes": [],
+    "detail": ""
+  },
   "runs": [
     {
       "run_id": "workbuddy-20261203-113109-tmkd",
@@ -60,7 +61,20 @@
       "action": "verify",
       "mode": "verify",
       "reason": "workbuddy 已产出（full），尚未独立校验",
-      "outcome": "running"
+      "outcome": "verified:pass",
+      "ended_at": "2026-12-03T17:19:58+08:00",
+      "codes": [],
+      "summary": {
+        "events": 5,
+        "by_status": {
+          "info": 1,
+          "ok": 3,
+          "warn": 1,
+          "error": 0
+        },
+        "codes": {},
+        "searches": 0
+      }
     }
   ],
   "events": [
@@ -595,6 +609,37 @@
         "run_id": "workbuddy-20261203-171903-yvte",
         "test": false
       }
+    },
+    {
+      "ts": "2026-12-03T17:19:08+08:00",
+      "seq": 3,
+      "run_id": "workbuddy-20261203-171903-yvte",
+      "step": "协调",
+      "event": "取得校验锁",
+      "status": "ok",
+      "detail": "workbuddy 已产出（full），尚未独立校验",
+      "data": {
+        "mode": "verify",
+        "commit": "c3bf363d8c58e6a409e988a96f3c4eae44d0a8f6"
+      }
+    },
+    {
+      "ts": "2026-12-03T17:19:58+08:00",
+      "seq": 4,
+      "run_id": "workbuddy-20261203-171903-yvte",
+      "step": "校验",
+      "event": "链接",
+      "status": "warn",
+      "detail": "https://twitter.com/ylecun/status/2124550037912920090：TimeoutError: The read operation timed out（不计为错误）"
+    },
+    {
+      "ts": "2026-12-03T17:19:58+08:00",
+      "seq": 5,
+      "run_id": "workbuddy-20261203-171903-yvte",
+      "step": "校验",
+      "event": "完成",
+      "status": "ok",
+      "detail": "检查链接 11 个；"
     }
   ]
 }
