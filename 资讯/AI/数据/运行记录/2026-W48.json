@@ -2,8 +2,14 @@
   "schema": 1,
   "task": "ai-weekly",
   "week": "2026-W48",
-  "phase": "produced",
-  "lock": null,
+  "phase": "verifying",
+  "lock": {
+    "purpose": "verify",
+    "run_id": "workbuddy-20261203-171903-yvte",
+    "platform": "workbuddy",
+    "acquired_at": "2026-12-03T17:19:03+08:00",
+    "lease_until": "2026-12-03T17:39:03+08:00"
+  },
   "attempts": 1,
   "produced": {
     "run_id": "workbuddy-20261203-113109-tmkd",
@@ -46,6 +52,15 @@
         },
         "searches": 26
       }
+    },
+    {
+      "run_id": "workbuddy-20261203-171903-yvte",
+      "platform": "workbuddy",
+      "started_at": "2026-12-03T17:19:03+08:00",
+      "action": "verify",
+      "mode": "verify",
+      "reason": "workbuddy 已产出（full），尚未独立校验",
+      "outcome": "running"
     }
   ],
   "events": [
@@ -560,6 +575,26 @@
       "event": "finalize",
       "status": "ok",
       "detail": "数据说明已刷新，联网搜索 26 次"
+    },
+    {
+      "ts": "2026-12-03T17:19:02+08:00",
+      "seq": 1,
+      "step": "飞书",
+      "event": "预检",
+      "status": "ok"
+    },
+    {
+      "ts": "2026-12-03T17:19:03+08:00",
+      "seq": 2,
+      "run_id": "workbuddy-20261203-171903-yvte",
+      "step": "协调",
+      "event": "start",
+      "status": "info",
+      "detail": "workbuddy 2026-W48 远端 origin",
+      "data": {
+        "run_id": "workbuddy-20261203-171903-yvte",
+        "test": false
+      }
     }
   ]
 }
