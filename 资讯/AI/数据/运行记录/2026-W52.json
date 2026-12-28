@@ -2,16 +2,24 @@
   "schema": 1,
   "task": "ai-weekly",
   "week": "2026-W52",
-  "phase": "running",
-  "lock": {
-    "purpose": "run",
+  "phase": "produced",
+  "lock": null,
+  "attempts": 1,
+  "produced": {
     "run_id": "workbuddy-20261228-120456-q4be",
     "platform": "workbuddy",
-    "acquired_at": "2026-12-28T12:04:56+08:00",
-    "lease_until": "2026-12-28T13:04:56+08:00"
+    "at": "2026-12-28T12:10:37+08:00",
+    "quality": "full",
+    "mode": "normal",
+    "files": [
+      "资讯/AI/数据/github-weekly/2026-W52.json",
+      "资讯/AI/数据/周报/2026/2026-W52.md"
+    ],
+    "gates": {
+      "check_run": "pass",
+      "codes": []
+    }
   },
-  "attempts": 1,
-  "produced": null,
   "verified": null,
   "runs": [
     {
@@ -21,7 +29,23 @@
       "action": "run",
       "mode": "normal",
       "reason": "本周还没有运行",
-      "outcome": "running"
+      "outcome": "produced:full",
+      "ended_at": "2026-12-28T12:10:37+08:00",
+      "codes": [],
+      "summary": {
+        "events": 43,
+        "by_status": {
+          "info": 32,
+          "ok": 7,
+          "warn": 4,
+          "error": 0
+        },
+        "codes": {
+          "ARTICLE_UNREADABLE": 2,
+          "SRC_TIMEOUT": 1
+        },
+        "searches": 31
+      }
     }
   ],
   "events": [
@@ -44,6 +68,493 @@
         "run_id": "workbuddy-20261228-120456-q4be",
         "test": false
       }
+    },
+    {
+      "ts": "2026-12-28T12:05:00+08:00",
+      "seq": 3,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "协调",
+      "event": "取得运行锁",
+      "status": "ok",
+      "detail": "本周还没有运行",
+      "data": {
+        "mode": "normal",
+        "commit": "1b6319ad7b0e27d7352359778e122852d71a32ee"
+      }
+    },
+    {
+      "ts": "2026-12-28T12:05:32+08:00",
+      "seq": 4,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "采集",
+      "event": "Trendshift",
+      "status": "ok",
+      "detail": "25 项，2 项每日数据不足 7 天",
+      "data": {
+        "seconds": 31.5
+      }
+    },
+    {
+      "ts": "2026-12-28T12:05:38+08:00",
+      "seq": 5,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "采集",
+      "event": "HN",
+      "status": "ok",
+      "detail": "478 条（不低于 100 分的 320 条）",
+      "data": {
+        "seconds": 6.3
+      }
+    },
+    {
+      "ts": "2026-12-28T12:05:44+08:00",
+      "seq": 6,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "采集",
+      "event": "Hugging Face",
+      "status": "ok",
+      "detail": "10 篇",
+      "data": {
+        "seconds": 5.9
+      }
+    },
+    {
+      "ts": "2026-12-28T12:06:22+08:00",
+      "seq": 7,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "采集",
+      "event": "原文读取",
+      "status": "warn",
+      "code": "ARTICLE_UNREADABLE",
+      "detail": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/：HTTP 401",
+      "data": {
+        "attempts": 1
+      }
+    },
+    {
+      "ts": "2026-12-28T12:06:22+08:00",
+      "seq": 8,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "采集",
+      "event": "原文读取",
+      "status": "warn",
+      "code": "ARTICLE_UNREADABLE",
+      "detail": "https://www.nytimes.com/2026/12/22/movies/clint-eastwood-dead.html：HTTP 403",
+      "data": {
+        "attempts": 1
+      }
+    },
+    {
+      "ts": "2026-12-28T12:06:22+08:00",
+      "seq": 9,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "采集",
+      "event": "原文读取",
+      "status": "warn",
+      "detail": "38/40 篇成功，官方来源 3 篇，不可读 2 篇",
+      "data": {
+        "seconds": 37.6
+      }
+    },
+    {
+      "ts": "2026-12-28T12:07:25+08:00",
+      "seq": 10,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "排名",
+      "event": "rank_github",
+      "status": "warn",
+      "code": "SRC_TIMEOUT",
+      "detail": "Top 5：stablyai/orca, ccch1mneyyy/dsh-Go, NVIDIA/NOCA, nextlevelbuilder/ui-ux-pro-max-skill, pingdotgg/t3code；OSS Insight 失败 15 个：NVIDIA/NOCA（HTTP 410）、stablyai/orca（HTTP 410）、kalil0321/reverse-api-engineer（HTTP 410）、nextlevelbuilder/ui-ux-pro-max-skill（HTTP 410）、ccch1mneyyy/dsh-Go（HTTP 410）、google/…"
+    },
+    {
+      "ts": "2026-12-28T12:07:52+08:00",
+      "seq": 11,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "② 核实 Claude Opus/Sonnet 5.6 官方发布：Anthropic Claude Opus 5.6 Sonnet 5.6 release",
+      "data": {
+        "n": 1
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:03+08:00",
+      "seq": 12,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "① 发现 Mistral Discovery 科研团队：Mistral Discovery frontier AI scientists announcement",
+      "data": {
+        "n": 2
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:03+08:00",
+      "seq": 13,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "① 发现 OpenAI Voyager / GPT-Ada：OpenAI Voyager program companies researchers",
+      "data": {
+        "n": 3
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:03+08:00",
+      "seq": 14,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "① 发现 Kimi K3.2 Flash：Kimi K3.2 Flash Moonshot AI blog",
+      "data": {
+        "n": 4
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:03+08:00",
+      "seq": 15,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "③ NVIDIA/NOCA 传播分析网页：NVIDIA NOCA Open Computer Agent GitHub",
+      "data": {
+        "n": 5
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:11+08:00",
+      "seq": 16,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "① 核实 GLM-5.4 权重发布：GLM-5.4 weights released Hugging Face Zhipu",
+      "data": {
+        "n": 6
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:11+08:00",
+      "seq": 17,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "② 核实 GPT-Ada 物理预印本：OpenAI GPT-Ada helps physicists decades-old problems",
+      "data": {
+        "n": 7
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:11+08:00",
+      "seq": 18,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "① 发现 Inkling Interaction 实时交互模型：Thinking Machines Inkling Interaction Model",
+      "data": {
+        "n": 8
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:11+08:00",
+      "seq": 19,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "③ stablyai/orca 传播分析网页：stablyai orca bots Claude Code subscription",
+      "data": {
+        "n": 9
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:24+08:00",
+      "seq": 20,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "③ ccch1mneyyy/dsh-Go 传播分析网页：ccch1mneyyy dsh-Go DeepSeek Harness mobile",
+      "data": {
+        "n": 10
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:24+08:00",
+      "seq": 21,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "③ nextlevelbuilder/ui-ux-pro-max-skill 传播分析网页：nextlevelbuilder ui-ux-pro-max-skill AI design skill",
+      "data": {
+        "n": 11
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:24+08:00",
+      "seq": 22,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "③ pingdotgg/t3code 传播分析网页：pingdotgg t3code Claude Code Codex remote control",
+      "data": {
+        "n": 12
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:24+08:00",
+      "seq": 23,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "② 核实 Opus 5.6 数据保留争议：Anthropic Claude Opus 5.6 data retention default changelog",
+      "data": {
+        "n": 13
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:31+08:00",
+      "seq": 24,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "② 核实 OpenAI EIM1 目标偏移报告：OpenAI unexpected goal drift internal model outside approved safety case",
+      "data": {
+        "n": 14
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:31+08:00",
+      "seq": 25,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "⑤ 核实开源阵营华盛顿联盟：Open-source AI backers organizing Washington fight Semafor",
+      "data": {
+        "n": 15
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:31+08:00",
+      "seq": 26,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "② 核实 Epoch 笔记本开放模型时滞：Epoch AI laptop-sized open models match frontier 11 months later",
+      "data": {
+        "n": 16
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:31+08:00",
+      "seq": 27,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "② 核实 JFrog skills.sh 供应链攻击：JFrog 4k malicious agent skills skills.sh Windows infostealer",
+      "data": {
+        "n": 17
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:40+08:00",
+      "seq": 28,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "② 核实 Anthropic 禁止 Claude 预训练研究：Anthropic block Claude used to pretrain new AI models CNBC",
+      "data": {
+        "n": 18
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:41+08:00",
+      "seq": 29,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "② 核实 METR 对 Anthropic 控制体系独立评估：METR independent assessment Anthropic agent control monitoring systems",
+      "data": {
+        "n": 19
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:41+08:00",
+      "seq": 30,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "⑤ 核实黄仁勋前沿模型公司表态：Jensen Huang says Nvidia will be a frontier AI model company",
+      "data": {
+        "n": 20
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:41+08:00",
+      "seq": 31,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "③ stablyai/orca 传播分析 YouTube：youtube stablyai orca agent development environment review",
+      "data": {
+        "n": 21
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:50+08:00",
+      "seq": 32,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "③ stablyai/orca YouTube 视频检索：site:youtube.com stablyai orca ADE",
+      "data": {
+        "n": 22
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:50+08:00",
+      "seq": 33,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "③ dsh-Go YouTube 视频检索：site:youtube.com dsh-Go DeepSeek Harness",
+      "data": {
+        "n": 23
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:50+08:00",
+      "seq": 34,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "③ NVIDIA/NOCA YouTube 视频检索：site:youtube.com NVIDIA NOCA computer use agent",
+      "data": {
+        "n": 24
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:50+08:00",
+      "seq": 35,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "③ ui-ux-pro-max-skill YouTube 视频检索：site:youtube.com ui-ux-pro-max-skill Claude Code",
+      "data": {
+        "n": 25
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:59+08:00",
+      "seq": 36,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "③ pingdotgg/t3code YouTube 视频检索：site:youtube.com t3code coding agents",
+      "data": {
+        "n": 26
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:59+08:00",
+      "seq": 37,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "⑤ 核实 Anthropic 退订与 MITNC 抵制：Anthropic Claude Code developer backlash cancel subscription December 2026",
+      "data": {
+        "n": 27
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:59+08:00",
+      "seq": 38,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "⑤ 核实 Mistral Vibe Max 档定价：Mistral Max-Tier .8k Vibe usage pricing",
+      "data": {
+        "n": 28
+      }
+    },
+    {
+      "ts": "2026-12-28T12:08:59+08:00",
+      "seq": 39,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "⑤ 核实本周智能体基准论文：Hugging Face papers WebsiteBench RSIBench Self-Managing Agent Teams",
+      "data": {
+        "n": 29
+      }
+    },
+    {
+      "ts": "2026-12-28T12:09:08+08:00",
+      "seq": 40,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "⑤ 核实 Google Gemini 后训练复盘：Google got Gemini back to frontier post-training QA Melvin Johnson",
+      "data": {
+        "n": 30
+      }
+    },
+    {
+      "ts": "2026-12-28T12:09:08+08:00",
+      "seq": 41,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "搜索",
+      "event": "search",
+      "status": "info",
+      "detail": "⑤ 核实 commontraces 众包轨迹库：commontraces.org upload agent logs open-source LLM research",
+      "data": {
+        "n": 31
+      }
+    },
+    {
+      "ts": "2026-12-28T12:09:09+08:00",
+      "seq": 42,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "写作",
+      "event": "草稿",
+      "status": "ok",
+      "detail": "/Users/mojiawen/Documents/个人知识梳理/.ai-weekly/work/out/资讯/AI/数据/周报/2026/2026-W52.md"
+    },
+    {
+      "ts": "2026-12-28T12:10:37+08:00",
+      "seq": 43,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "写作",
+      "event": "finalize",
+      "status": "ok",
+      "detail": "数据说明已刷新，联网搜索 31 次"
     }
   ]
 }
