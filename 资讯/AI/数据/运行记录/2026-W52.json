@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "task": "ai-weekly",
+  "week": "2026-W52",
+  "phase": "running",
+  "lock": {
+    "purpose": "run",
+    "run_id": "workbuddy-20261228-120456-q4be",
+    "platform": "workbuddy",
+    "acquired_at": "2026-12-28T12:04:56+08:00",
+    "lease_until": "2026-12-28T13:04:56+08:00"
+  },
+  "attempts": 1,
+  "produced": null,
+  "verified": null,
+  "runs": [
+    {
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "platform": "workbuddy",
+      "started_at": "2026-12-28T12:04:56+08:00",
+      "action": "run",
+      "mode": "normal",
+      "reason": "本周还没有运行",
+      "outcome": "running"
+    }
+  ],
+  "events": [
+    {
+      "ts": "2026-12-28T12:04:56+08:00",
+      "seq": 1,
+      "step": "飞书",
+      "event": "预检",
+      "status": "ok"
+    },
+    {
+      "ts": "2026-12-28T12:04:56+08:00",
+      "seq": 2,
+      "run_id": "workbuddy-20261228-120456-q4be",
+      "step": "协调",
+      "event": "start",
+      "status": "info",
+      "detail": "workbuddy 2026-W52 远端 origin",
+      "data": {
+        "run_id": "workbuddy-20261228-120456-q4be",
+        "test": false
+      }
+    }
+  ]
+}
